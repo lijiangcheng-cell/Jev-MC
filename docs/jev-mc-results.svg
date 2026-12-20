@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="108" viewBox="0 0 960 108" role="img" aria-labelledby="title desc">
+  <title id="title">Jev-MC segmentation results</title>
+  <desc id="desc">Mean intersection over union for original RRSIS-D, RISBench, and rewritten RRSIS-D test expressions.</desc>
+  <rect width="960" height="108" rx="14" fill="#10283e"/>
+  <path d="M320 22v64M640 22v64" stroke="#375269"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g transform="translate(160 0)">
+      <text y="35" font-size="21" font-weight="600" fill="#86d6ff">RRSIS-D</text>
+      <text x="-28" y="82" font-size="40" font-weight="700" fill="#ffffff">61.09%</text>
+      <text x="77" y="81" font-size="18" fill="#cfdeec">mIoU</text>
+    </g>
+    <g transform="translate(480 0)">
+      <text y="35" font-size="21" font-weight="600" fill="#7ce1bd">RISBench</text>
+      <text x="-28" y="82" font-size="40" font-weight="700" fill="#ffffff">59.07%</text>
+      <text x="77" y="81" font-size="18" fill="#cfdeec">mIoU</text>
+    </g>
+    <g transform="translate(800 0)">
+      <text y="35" font-size="21" font-weight="600" fill="#ffbd7e">RRSIS-D rewrites</text>
+      <text x="-28" y="82" font-size="40" font-weight="700" fill="#ffffff">59.41%</text>
+      <text x="77" y="81" font-size="18" fill="#cfdeec">mIoU</text>
+    </g>
+  </g>
+</svg>
