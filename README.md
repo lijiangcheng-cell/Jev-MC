@@ -1,29 +1,54 @@
-# Jev-MC
+<p align="center">
+  <img src="docs/jev-mc.svg" width="100%" alt="Jev-MC schematic. From three ships, Jev shortlists the two on the right, identifies ship 02 by its red deck, and prompts SAM 3 to segment it.">
+</p>
 
-**Robust Training-Free Referring Remote Sensing Image Segmentation via Visual Multiple Choice**
+<h1 align="center">Jev-MC</h1>
 
-Jev-MC assigns an ID to each candidate box. With three or more candidates, a global question selects a pair. A local question compares enlarged crops of those two candidates. Both questions use the original expression and its structured parse. The winning scene box and positive points prompt SAM 3.
+<p align="center">
+  <strong>Robust Training-Free Referring Remote Sensing Image Segmentation<br>via Visual Multiple Choice</strong>
+</p>
 
-## Check the reported scores offline
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
+  <a href="#results">Results</a> &nbsp; · &nbsp;
+  <a href="docs/INFERENCE.md">Model setup</a> &nbsp; · &nbsp;
+  <a href="data/rrsisd_rewrites.jsonl">3,481 rewrites</a> &nbsp; · &nbsp;
+  <a href="https://github.com/lijiangcheng-cell/Jev-MC/releases/tag/v1.0.0">RISBench downloads</a> &nbsp; · &nbsp;
+  <a href="LICENSE">MIT license</a>
+</p>
 
-From the repository root with Python 3.11 or newer, run
+**Which ship matches the description?** In the illustration above, two ships have a red deck and two are on the right. Only ship **02** satisfies both conditions.
 
-    python -m jev_mc.evaluate
+Jev-MC turns this decision into a visual multiple-choice question over numbered detections. With three or more candidates, Jev first selects a pair in the full scene, then compares enlarged crops. Both steps use the original expression and the parsed constraints. SAM 3 receives the selected box and positive points to produce the mask.
 
-This command uses the standard library. It checks sample alignment, replays recorded pair choices and local-to-scene ID mapping, and computes the following scores. No model is loaded. Replaying a recorded decision does not test whether a new model call would return that choice.
+## Quick start
+
+Run the following commands with Python 3.11 or newer. The offline evaluation needs only the standard library and makes no model calls.
+
+```bash
+git clone https://github.com/lijiangcheng-cell/Jev-MC.git
+cd Jev-MC
+python -m jev_mc.evaluate
+```
+
+The evaluator checks sample alignment, replays recorded pair choices and maps local IDs back to the scene. Fresh inference requires [model backends](docs/INFERENCE.md) and may produce different predictions.
+
+## Results
 
 | Evaluation | Expressions | mIoU (%) | oIoU (%) |
 |---|---:|---:|---:|
-| RRSIS-D test | 3,481 | 61.09 | 66.80 |
-| RRSIS-D rewrites | 3,481 | 59.41 | 65.70 |
-| RISBench test | 16,159 | 59.07 | 62.11 |
+| RRSIS-D test | 3,481 | **61.09** | 66.80 |
+| RRSIS-D rewrites | 3,481 | **59.41** | 65.70 |
+| RISBench test | 16,159 | **59.07** | 62.11 |
 
 RRSIS-D uses per-expression intersection and union counts. RISBench mIoU uses the full archived score table. RISBench oIoU uses the original aggregate counts. During release preparation 10 historical prediction files could not be decoded. Their original IoUs remain available, with the rechecked counts left blank. This affects independent checks of those predictions only. See [Data and verification](docs/DATA.md).
 
-## Use the code
+## Inference and tests
 
-    python -m pip install -r requirements.txt
-    python -m unittest discover -s tests -v
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
 
 - [Candidate construction](jev_mc/pool.py) covers query construction, tiled retrieval, per-query suppression, fallback and box deduplication.
 - [Instance selection](jev_mc/selection.py) builds both visual questions, enumerates pairs and maps local answers to original boxes.
@@ -34,7 +59,7 @@ This is a portable refactoring of the experimental pipeline. It includes the sel
 
 ## Get the data
 
-See [Data and verification](docs/DATA.md) for instructions, schemas, known limitations and the nine rewrite families. Obtain RRSIS-D from the original authors. The test index and all 3,481 rewrites are included here. RISBench test images and masks are distributed separately in six independent archives under Releases. Verify each download against [the archive checksums](data/risbench_parts.csv).
+See [Data and verification](docs/DATA.md) for instructions, schemas, known limitations and the nine rewrite families. Obtain RRSIS-D from the original authors. The test index and all 3,481 rewrites are included here. RISBench test images and masks are distributed separately in [six independent archives](https://github.com/lijiangcheng-cell/Jev-MC/releases/tag/v1.0.0) totaling 7.31 GB. Verify each download against [the archive checksums](data/risbench_parts.csv).
 
 The methods were developed with access to RRSIS-D test predictions, and earlier experiments explored RISBench. These results describe the reported experimental setting.
 

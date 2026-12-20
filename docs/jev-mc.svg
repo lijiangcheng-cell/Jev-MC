@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 324" width="1200" height="324" role="img" aria-labelledby="title desc">
+<title id="title">Jev-MC · Visual multiple choice</title>
+<desc id="desc">Schematic example. Jev shortlists the two ships on the right, selects the one with a red deck, and prompts SAM 3 to mask ship 02.</desc>
+<rect x="0" y="0" width="1200" height="324" rx="18" fill="#0b1c30" stroke="none" stroke-width="1"/>
+<path d="M0 170 C95 225 145 85 262 132 S390 255 425 174" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 179 C95 232 145 94 262 141 S390 261 425 183" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 188 C95 239 145 103 262 150 S390 267 425 192" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 197 C95 246 145 112 262 159 S390 273 425 201" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 206 C95 253 145 121 262 168 S390 279 425 210" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 215 C95 260 145 130 262 177 S390 285 425 219" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 224 C95 267 145 139 262 186 S390 291 425 228" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 233 C95 274 145 148 262 195 S390 297 425 237" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 242 C95 281 145 157 262 204 S390 303 425 246" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 251 C95 288 145 166 262 213 S390 309 425 255" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 260 C95 295 145 175 262 222 S390 315 425 264" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 269 C95 302 145 184 262 231 S390 321 425 273" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 278 C95 309 145 193 262 240 S390 327 425 282" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 287 C95 316 145 202 262 249 S390 333 425 291" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 296 C95 323 145 211 262 258 S390 339 425 300" fill="none" stroke="#122b41" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="39" y="44" width="7" height="17" rx="2" fill="#54ebca" stroke="none" stroke-width="1"/>
+<text x="59" y="59" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#afc8de">TRAINING-FREE   /   REMOTE SENSING</text>
+<text x="35" y="146" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" text-anchor="start" fill="#f1f7fd">Jev-MC</text>
+<text x="40" y="187" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#54ebca">Visual multiple choice</text>
+<text x="40" y="246" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#f1f7fd">“The ship on the right</text>
+<text x="40" y="275" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#f1f7fd">with a red deck.”</text>
+<rect x="444" y="48" width="218" height="194" rx="12" fill="#10324a" stroke="#335770" stroke-width="1.5"/>
+<path d="M452 76h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M475 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452 104h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M506 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452 132h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M537 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452 160h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M568 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452 188h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M599 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452 216h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M630 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="553" y="281" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#f1f7fd">Full scene</text>
+<path d="M669 145h16m-7 -7l7 7 -7 7" fill="none" stroke="#54ebca" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="693" y="48" width="218" height="194" rx="12" fill="#10324a" stroke="#335770" stroke-width="1.5"/>
+<path d="M701 76h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M724 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M701 104h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M755 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M701 132h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M786 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M701 160h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M817 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M701 188h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M848 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M701 216h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M879 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="802" y="281" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#f1f7fd">Jev comparison</text>
+<path d="M918 145h16m-7 -7l7 7 -7 7" fill="none" stroke="#54ebca" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="942" y="48" width="218" height="194" rx="12" fill="#10324a" stroke="#335770" stroke-width="1.5"/>
+<path d="M950 76h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M973 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M950 104h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1004 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M950 132h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1035 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M950 160h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1066 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M950 188h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1097 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M950 216h202" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1128 57v176" fill="none" stroke="#1b4259" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1051" y="281" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#f1f7fd">SAM 3 mask</text>
+<g transform="translate(497 145) scale(0.8)">
+<path d="M-45 -9 L-39 -14 H23 Q39 -12 48 0 Q39 12 23 14 H-39 L-45 9Z" fill="#acc3d2" stroke="#f1f7fd" stroke-width="1.6"/>
+<rect x="-41" y="-10" width="13" height="20" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+<rect x="-38" y="-8" width="6" height="16" rx="1" fill="#536986" stroke="none" stroke-width="1"/>
+<rect x="-24" y="-11" width="51" height="22" rx="2" fill="#283b50" stroke="none" stroke-width="1"/>
+<rect x="-22" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<rect x="-10" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<rect x="2" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<rect x="14" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<path d="M-22 0H24" fill="none" stroke="#25384a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="-3" width="6" height="6" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+</g>
+<rect x="454" y="127" width="86" height="36" rx="3" fill="none" stroke="#ffcf70" stroke-width="2"/>
+<rect x="453" y="105" width="31" height="22" rx="4" fill="#ffcf70" stroke="none" stroke-width="1"/>
+<text x="468.5" y="121" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1c30">01</text>
+<g transform="translate(605 103) scale(0.8)">
+<path d="M-45 -9 L-39 -14 H23 Q39 -12 48 0 Q39 12 23 14 H-39 L-45 9Z" fill="#acc3d2" stroke="#f1f7fd" stroke-width="1.6"/>
+<rect x="-41" y="-10" width="13" height="20" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+<rect x="-38" y="-8" width="6" height="16" rx="1" fill="#536986" stroke="none" stroke-width="1"/>
+<rect x="-24" y="-11" width="51" height="22" rx="2" fill="#283b50" stroke="none" stroke-width="1"/>
+<rect x="-22" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<rect x="-10" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<rect x="2" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<rect x="14" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<path d="M-22 0H24" fill="none" stroke="#25384a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="-3" width="6" height="6" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+</g>
+<rect x="562" y="85" width="86" height="36" rx="3" fill="none" stroke="#ffcf70" stroke-width="2"/>
+<rect x="561" y="63" width="31" height="22" rx="4" fill="#ffcf70" stroke="none" stroke-width="1"/>
+<text x="576.5" y="79" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1c30">02</text>
+<g transform="translate(605 195) scale(0.8)">
+<path d="M-45 -9 L-39 -14 H23 Q39 -12 48 0 Q39 12 23 14 H-39 L-45 9Z" fill="#acc3d2" stroke="#f1f7fd" stroke-width="1.6"/>
+<rect x="-41" y="-10" width="13" height="20" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+<rect x="-38" y="-8" width="6" height="16" rx="1" fill="#536986" stroke="none" stroke-width="1"/>
+<rect x="-24" y="-11" width="51" height="22" rx="2" fill="#283b50" stroke="none" stroke-width="1"/>
+<rect x="-22" y="-9" width="10" height="18" rx="1" fill="#56a9e3" stroke="none" stroke-width="1"/>
+<rect x="-10" y="-9" width="10" height="18" rx="1" fill="#56a9e3" stroke="none" stroke-width="1"/>
+<rect x="2" y="-9" width="10" height="18" rx="1" fill="#56a9e3" stroke="none" stroke-width="1"/>
+<rect x="14" y="-9" width="10" height="18" rx="1" fill="#56a9e3" stroke="none" stroke-width="1"/>
+<path d="M-22 0H24" fill="none" stroke="#25384a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="-3" width="6" height="6" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+</g>
+<rect x="562" y="177" width="86" height="36" rx="3" fill="none" stroke="#ffcf70" stroke-width="2"/>
+<rect x="561" y="155" width="31" height="22" rx="4" fill="#ffcf70" stroke="none" stroke-width="1"/>
+<text x="576.5" y="171" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1c30">03</text>
+<g transform="translate(805 100) scale(1.38)">
+<path d="M-45 -9 L-39 -14 H23 Q39 -12 48 0 Q39 12 23 14 H-39 L-45 9Z" fill="#acc3d2" stroke="#f1f7fd" stroke-width="1.6"/>
+<rect x="-41" y="-10" width="13" height="20" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+<rect x="-38" y="-8" width="6" height="16" rx="1" fill="#536986" stroke="none" stroke-width="1"/>
+<rect x="-24" y="-11" width="51" height="22" rx="2" fill="#283b50" stroke="none" stroke-width="1"/>
+<rect x="-22" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<rect x="-10" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<rect x="2" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<rect x="14" y="-9" width="10" height="18" rx="1" fill="#ff654d" stroke="none" stroke-width="1"/>
+<path d="M-22 0H24" fill="none" stroke="#25384a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="-3" width="6" height="6" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+</g>
+<rect x="729" y="69" width="152" height="62" rx="5" fill="none" stroke="#54ebca" stroke-width="2"/>
+<rect x="708" y="61" width="31" height="22" rx="4" fill="#54ebca" stroke="none" stroke-width="1"/>
+<text x="723.5" y="77" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1c30">02</text>
+<g transform="translate(805 190) scale(1.38)">
+<path d="M-45 -9 L-39 -14 H23 Q39 -12 48 0 Q39 12 23 14 H-39 L-45 9Z" fill="#acc3d2" stroke="#f1f7fd" stroke-width="1.6"/>
+<rect x="-41" y="-10" width="13" height="20" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+<rect x="-38" y="-8" width="6" height="16" rx="1" fill="#536986" stroke="none" stroke-width="1"/>
+<rect x="-24" y="-11" width="51" height="22" rx="2" fill="#283b50" stroke="none" stroke-width="1"/>
+<rect x="-22" y="-9" width="10" height="18" rx="1" fill="#56a9e3" stroke="none" stroke-width="1"/>
+<rect x="-10" y="-9" width="10" height="18" rx="1" fill="#56a9e3" stroke="none" stroke-width="1"/>
+<rect x="2" y="-9" width="10" height="18" rx="1" fill="#56a9e3" stroke="none" stroke-width="1"/>
+<rect x="14" y="-9" width="10" height="18" rx="1" fill="#56a9e3" stroke="none" stroke-width="1"/>
+<path d="M-22 0H24" fill="none" stroke="#25384a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="-3" width="6" height="6" rx="2" fill="#f1f7fd" stroke="none" stroke-width="1"/>
+</g>
+<rect x="729" y="159" width="152" height="62" rx="5" fill="none" stroke="#668799" stroke-width="2"/>
+<rect x="708" y="151" width="31" height="22" rx="4" fill="#afc8de" stroke="none" stroke-width="1"/>
+<text x="723.5" y="167" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1c30">03</text>
+<g transform="translate(1051 145) scale(1.92)">
+<path d="M-45 -9 L-39 -14 H23 Q39 -12 48 0 Q39 12 23 14 H-39 L-45 9Z" fill="#54ebca" stroke="#f1f7fd" stroke-width="1.6"/>
+</g>
+<rect x="958" y="65" width="31" height="22" rx="4" fill="#54ebca" stroke="none" stroke-width="1"/>
+<text x="973.5" y="81" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#0b1c30">02</text>
+<path d="M1112 204l7 7 15 -18" fill="none" stroke="#54ebca" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
