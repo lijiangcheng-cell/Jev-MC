@@ -1,0 +1,8 @@
+{
+  "samples": 16159,
+  "intersection": 109178265,
+  "union": 175787630,
+  "source": "Original frozen evaluation at 480 x 480",
+  "rechecked": 16149,
+  "unreadable_predictions": 10
+}
