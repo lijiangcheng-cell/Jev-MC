@@ -1,78 +1,62 @@
-<h1 align="center">Jev-MC</h1>
+# Jev-MC
 
-<p align="center">
-  <strong>Robust Training-Free Referring Remote Sensing Image Segmentation<br>via Visual Multiple Choice</strong>
-</p>
+**Robust Training-Free Referring Remote Sensing Image Segmentation via Visual Multiple Choice**
 
-<p align="center">
-  <a href="#results">Results</a> &nbsp; · &nbsp;
-  <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
-  <a href="docs/INFERENCE.md">Model setup</a> &nbsp; · &nbsp;
-  <a href="data/rrsisd_rewrites.jsonl">3,481 rewrites</a> &nbsp; · &nbsp;
-  <a href="https://github.com/lijiangcheng-cell/Jev-MC/releases/tag/v1.0.0">RISBench downloads</a> &nbsp; · &nbsp;
-  <a href="LICENSE">MIT license</a>
-</p>
+This repository contains the Jev-MC implementation, evaluation records for RRSIS-D and RISBench, and [3,481 rewritten RRSIS-D expressions](data/rrsisd_rewrites.jsonl).
 
-<p align="center">
-  <a href="#results"><img src="docs/jev-mc-results.svg" width="100%" alt="Jev-MC mIoU on RRSIS-D 61.09%, RISBench 59.07%, and RRSIS-D rewrites 59.41%."></a>
-</p>
+## Method
 
-**Which baseball field is slightly smaller than the one in the middle?** The detector ranks field **01** highest. Jev narrows the choice to **02** and **03** using the full scene. Jev then compares the enlarged views and original box sizes, selects **03**, and passes the box to SAM 3 for segmentation.
+Jev-MC formulates instance selection as a multiple-choice problem over numbered detections. Qwen3-VL extracts target and landmark descriptions for LAE-DINO. When three or more candidates remain, Jev shortlists two in the full scene and compares their enlarged crops. Both stages use the original expression and its parsed constraints. SAM 3 segments the selected instance using box and point prompts. All models remain frozen.
 
-<p align="center">
-  <a href="docs/jev-mc-workflow.png"><img src="docs/jev-mc-workflow.png" width="100%" alt="Jev-MC workflow. Qwen3-VL parses the expression, LAE-DINO detects four baseball fields, Jev selects field 03 in two steps, and SAM 3 produces the mask."></a>
-  <br>
-  <sub>RRSIS-D · Example 18303 &nbsp; · &nbsp; <a href="docs/jev-mc-workflow.png">Open the full-resolution figure</a></sub>
-</p>
+[![Jev-MC pipeline showing candidate detection, global shortlisting, local comparison and mask prediction.](docs/jev-mc-workflow.png)](docs/jev-mc-workflow.png)
 
-Jev-MC turns instance selection into a **visual multiple-choice question** over numbered detections. Both decisions use the original expression alongside the parsed constraints, so a clue omitted during parsing can still influence the answer. All models stay frozen.
+*Figure 1. Jev-MC on RRSIS-D image 18303. Jev shortlists fields 02 and 03. The original box dimensions distinguish the smaller field (03) after the two crops have been resized to the same resolution.*
 
 ## Results
 
-### Transfer across benchmarks
+### RRSIS-D and RISBench
 
-We kept the same models, prompts and thresholds on both test sets. Scores are percentages. Gains are percentage points over the published GeoSelect results.
+We used the same models, prompts and thresholds on both test sets. Each entry reports mIoU / oIoU (%). The last row gives the difference in percentage points relative to the published GeoSelect results.
 
-| Test set | Expressions | GeoSelect mIoU / oIoU | Jev-MC mIoU / oIoU | Gain |
-|:---|---:|---:|---:|---:|
-| RRSIS-D | 3,481 | 58.86 / 59.48 | **61.09 / 66.80** | +2.23 / +7.32 |
-| RISBench | 16,159 | 55.27 / 55.88 | **59.07 / 62.11** | +3.80 / +6.23 |
+| Method | RRSIS-D (3,481) | RISBench (16,159) |
+|:---|---:|---:|
+| GeoSelect | 58.86 / 59.48 | 55.27 / 55.88 |
+| Jev-MC | **61.09 / 66.80** | **59.07 / 62.11** |
+| Difference | +2.23 / +7.32 | +3.80 / +6.23 |
 
-### What changes when the wording changes?
+### Robustness to rephrasing
 
-We rewrote each RRSIS-D test expression once using [nine rules](docs/DATA.md#rewrite-families), keeping the image and target mask fixed. We reran both methods on both versions, so the GeoSelect starting scores differ slightly from its published results above.
+We applied one of [nine rewrite rules](docs/DATA.md#rewrite-families) to each RRSIS-D test expression, keeping the image and target mask fixed. We reran both methods on the original and rewritten expressions. The GeoSelect scores below are from these paired runs.
 
-| Paired runs | Original mIoU | Rewritten mIoU | Change | Retained IoU ≥ 0.5 |
-|:---|---:|---:|---:|---:|
-| GeoSelect | 58.89 | 54.71 | −4.18 | 1,864 / 2,099 (88.80%) |
-| **Jev-MC** | **61.09** | **59.41** | **−1.68** | **2,005 / 2,099 (95.52%)** |
+| Method | Original mIoU / oIoU (%) | Rewritten mIoU / oIoU (%) | Change (points) |
+|:---|---:|---:|---:|
+| GeoSelect | 58.89 / 59.57 | 54.71 / 55.48 | −4.18 / −4.09 |
+| Jev-MC | **61.09 / 66.80** | **59.41 / 65.70** | −1.68 / −1.10 |
 
-The last column counts only the 2,099 examples where **both** methods reached IoU ≥ 0.5 on the original expression. The mIoU columns cover all 3,481 examples. On the rewrites, Jev-MC scored **65.70% oIoU**, down 1.10 points from 66.80%.
+Both methods achieved IoU ≥ 0.5 on 2,099 original expressions. After rephrasing, Jev-MC retained this level in 2,005 of these cases (95.52%) and GeoSelect in 1,864 (88.80%).
 
-### How much does instance selection matter?
+### Instance selection ablation
 
-With the same detections and SAM 3 box-and-point prompting rule on RRSIS-D, replacing the highest-scoring box with Jev’s choice raised mIoU by **12.41 points**.
+On RRSIS-D, we held the detections and SAM 3 prompting rule fixed. Two-stage selection improved mIoU by 12.41 points over detector confidence ranking.
 
 | Selection rule | mIoU (%) | oIoU (%) |
 |:---|---:|---:|
 | Highest detector score | 48.68 | 55.08 |
 | Jev, one pass | 60.91 | 66.77 |
-| **Jev, global shortlist and local comparison** | **61.09** | **66.80** |
+| Jev, two stages | **61.09** | **66.80** |
 
 <details>
-<summary>Evaluation protocol and verification limits</summary>
+<summary>Evaluation protocol and scope</summary>
 
-We score masks on a 480 × 480 grid. mIoU averages per-expression IoU. oIoU divides the total intersection by the total union. The selector was developed with access to RRSIS-D test predictions. Earlier experiments also explored RISBench.
+We score masks on a 480 × 480 grid. mIoU averages the IoU of individual expressions. oIoU divides the total intersection by the total union. RRSIS-D test predictions informed the selector design. Earlier experiments also explored RISBench.
 
-The offline evaluator checks Jev-MC using archived records. RRSIS-D has per-expression intersection and union counts. RISBench mIoU uses all archived IoUs, and oIoU uses the original aggregate counts. Ten RISBench prediction files could not be decoded during release preparation. Their original IoUs remain in the table, but their rechecked pixel counts are blank.
-
-The baseline and ablation comparisons here come from the paper. The offline command below verifies the three Jev-MC results at the top of this page. See [Data and verification](docs/DATA.md) for details.
+For RRSIS-D, the evaluator uses per-expression intersection and union counts. For RISBench, it uses all archived IoUs for mIoU and the original aggregate counts for oIoU. Ten RISBench prediction files could not be decoded during release preparation. Their original IoUs are available, but their rechecked pixel counts are blank. See [Data and verification](docs/DATA.md).
 
 </details>
 
 ## Quick start
 
-**Verify the reported scores offline** with Python 3.11 or newer. This uses only the standard library and requires no model calls or image downloads.
+To verify the archived Jev-MC scores, run the following commands with Python 3.11 or later. This step requires only the standard library.
 
 ```bash
 git clone https://github.com/lijiangcheng-cell/Jev-MC.git
@@ -80,17 +64,13 @@ cd Jev-MC
 python -m jev_mc.evaluate
 ```
 
-The evaluator checks sample alignment, replays recorded pair choices and maps local IDs back to the scene. [Fresh inference](docs/INFERENCE.md) requires model backends and can produce different predictions.
+The evaluator replays the recorded selections and computes scores for RRSIS-D, its rewrites and RISBench. It runs offline without downloading images or calling models. The baseline and ablation results are reported in the paper and require separate experiments to reproduce.
 
-## Get the data
+## Datasets
 
-| Resource | Included here | Additional files |
-|:---|:---|:---|
-| RRSIS-D | [Test index](data/rrsisd_index.csv) · [Recorded decisions](data/rrsisd_selection.jsonl) · [Scores](data/rrsisd_scores.csv) | [Obtain images, expressions and masks from the authors](docs/DATA.md#rrsis-d) |
-| RRSIS-D rewrites | [3,481 expressions](data/rrsisd_rewrites.jsonl) · [Rewrite rules](docs/DATA.md#rewrite-families) | Use the same RRSIS-D images and target masks |
-| RISBench | [Test manifest](data/risbench_test.jsonl) · [Scores](data/risbench_scores.csv) · [Checksums](data/risbench_parts.csv) | [Six independent archives, 7.31 GB](https://github.com/lijiangcheng-cell/Jev-MC/releases/tag/v1.0.0) |
-
-Verify each RISBench archive against its checksum before use. The rule-based rewrites can introduce ambiguity and have not been individually verified by human annotators.
+- **RRSIS-D.** Obtain the original images, expressions and masks from the authors following the [dataset instructions](docs/DATA.md#rrsis-d). We provide the [test index](data/rrsisd_index.csv), [selection records](data/rrsisd_selection.jsonl) and [scores](data/rrsisd_scores.csv).
+- **RRSIS-D rewrites.** The [rewritten expressions](data/rrsisd_rewrites.jsonl) share sample IDs with the original test set. The rules can introduce ambiguity. The rewrites have not been individually verified by human annotators.
+- **RISBench.** The [test images and masks](https://github.com/lijiangcheng-cell/Jev-MC/releases/tag/v1.0.0) are split into six independent archives (7.31 GB total). Verify each archive against its [checksum](data/risbench_parts.csv). The repository includes the [test manifest](data/risbench_test.jsonl) and [scores](data/risbench_scores.csv).
 
 ## Inference and tests
 
@@ -99,15 +79,10 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-| Module | What it does |
-|:---|:---|
-| [Candidate construction](jev_mc/pool.py) | Builds detector queries, searches image tiles, handles empty pools and deduplicates boxes. |
-| [Instance selection](jev_mc/selection.py) | Enumerates candidate pairs, builds the visual questions and maps the local answer to a scene ID. |
-| [Mask prediction](jev_mc/pipeline.py) | Connects model backends and prepares box and point prompts for SAM 3. |
-| [Evaluation](jev_mc/evaluate.py) | Checks archived decisions and scores local predictions against single-channel reference masks. |
+The tests run offline. For new predictions, follow the [model setup and batch inference instructions](docs/INFERENCE.md). Inference requires compatible model runtimes and authorized access to Jev. Predictions may differ from the archived runs.
 
-This portable implementation includes the selection logic, prompts, model adapters and evaluation code. It excludes the original cluster scheduler, hosted model clients, weights and machine configuration. The offline tests do not exercise live services. For new predictions, follow the [backend setup and batch inference instructions](docs/INFERENCE.md). You will need compatible model runtimes and authorized access to Jev.
+The implementation includes [candidate construction](jev_mc/pool.py), [instance selection](jev_mc/selection.py), [mask prediction](jev_mc/pipeline.py) and [evaluation](jev_mc/evaluate.py). Model weights, hosted service clients, the cluster scheduler and machine-specific settings are excluded.
 
-## Attribution
+## License
 
-The [MIT License](LICENSE) covers the original Jev-MC code. Datasets, evaluation records, model weights and third-party software retain their respective terms. See [NOTICE.md](NOTICE.md) for sources and licensing scope.
+The [MIT License](LICENSE) applies to the original Jev-MC code. Datasets, evaluation records, model weights and third-party software retain their respective terms. See [NOTICE.md](NOTICE.md) for attribution.
