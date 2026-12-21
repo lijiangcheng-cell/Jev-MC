@@ -9,7 +9,7 @@
 
 **Robust Training-Free Referring Remote Sensing Image Segmentation via Visual Multiple Choice**
 
-[Results](#results) · [Evaluate](#evaluation) · [Rewrites](data/rrsisd_rewrites.jsonl) · [RISBench](https://github.com/lijiangcheng-cell/Jev-MC/releases/tag/v1.0.0) · [Setup](docs/INFERENCE.md)
+[Results](#results) · [Examples](#qualitative-results) · [Evaluate](#evaluation) · [Rewrites](data/rrsisd_rewrites.jsonl) · [RISBench](https://github.com/lijiangcheng-cell/Jev-MC/releases/tag/v1.0.0) · [Setup](docs/INFERENCE.md)
 
 Given a remote sensing image and a sentence, Jev-MC asks Jev to choose the described object from a set of numbered detections. SAM 3 segments the selected object. All models remain frozen.
 
@@ -66,32 +66,42 @@ For this image, Jev-MC scored 92.35% IoU on the original expression and 0% on th
 
 Each entry reports mIoU / oIoU. We used the same implementation for both runs of each method and computed changes before rounding. The GeoSelect original score here comes from our paired run. The benchmark table above uses the published score.
 
-#### Target retention after rephrasing
+### Qualitative results
 
-We compared Jev-MC and GeoSelect on the 2,099 original expressions for which both reached IoU ≥ 0.5. Each mark represents one expression, grouped by which methods still reached that threshold after rephrasing.
+We show six selected [RRSIS-D](NOTICE.md#rrsis-d) examples as close-ups. All IoUs use the full 480 × 480 image.
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/jev-mc-matches-compact-dark.png">
-  <source media="(max-width: 640px)" srcset="docs/jev-mc-matches-compact.png">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/jev-mc-matches-dark.png">
-  <img src="docs/jev-mc-matches.png" width="100%" alt="After rephrasing, both methods matched 1,802 targets, Jev-MC alone matched 203, GeoSelect alone matched 62, and neither matched 32.">
-</picture>
+**Original and rewritten descriptions.** Cyan marks each prediction. In the first row, GeoSelect switches to the neighboring ship after the rewrite. Jev-MC stays on the longer ship.
 
-Jev-MC retained **2,005 matches (95.52%)** and GeoSelect retained **1,864 (88.80%)**. Of the 265 rewrites where only one method retained the target, 203 favored Jev-MC and 62 favored GeoSelect.
+<p align="center">
+  <a href="docs/jev-mc-fig1.png">
+    <picture>
+      <source media="(max-width: 640px)" srcset="docs/jev-mc-expressions-mobile.png">
+      <img src="docs/jev-mc-expressions.png" width="100%" alt="GeoSelect and Jev-MC before and after rephrasing. Jev-MC keeps the ship, bridge and chimney at 93.0%, 77.5% and 96.6% IoU. GeoSelect scores 0%, 0% and 23.6% on the same rewrites.">
+    </picture>
+  </a>
+</p>
 
-#### Effect of the rewrite rule
+**Four methods on the same rewrites.** Gold marks the target. Blue masks and bold scores show each method’s prediction and IoU after rephrasing.
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/jev-mc-rewrites-compact-dark.png">
-  <source media="(max-width: 640px)" srcset="docs/jev-mc-rewrites-compact.png">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/jev-mc-rewrites-dark.png">
-  <img src="docs/jev-mc-rewrites.png" width="100%" alt="Jev-MC mIoU for each of nine rewrite families. Reversing a relation had the largest drop, 12.15 percentage points across 404 pairs. The table below gives both scores.">
-</picture>
+<p align="center">
+  <a href="docs/jev-mc-fig3.png">
+    <picture>
+      <source media="(max-width: 640px)" srcset="docs/jev-mc-baselines-mobile.png">
+      <img src="docs/jev-mc-baselines.png" width="100%" alt="Ground truth and predictions for a baseball field, a vehicle and a running track. On the rewrites Jev-MC scores 95.1%, 86.2% and 95.3% IoU. The other three methods score 0% on these selected examples.">
+    </picture>
+  </a>
+</p>
 
-*Jev-MC on RRSIS-D.* Reversals of spatial or comparative relations showed the largest drop in mIoU (12.15 percentage points across 404 pairs). The two largest gains come from groups with fewer than 20 pairs each. Each [rule](docs/DATA.md#rewrite-families) applies to a different subset, and changes are calculated before rounding.
+In the last row, RSVG-ZeroOV and GeoSelect outline the stadium. Jev-MC outlines the track below it (95.3% IoU).
+
+Full figures · [Expression pairs](docs/jev-mc-fig1.png) · [All four methods](docs/jev-mc-fig3.png)
 
 <details>
-<summary>Original and rewritten scores by family</summary>
+<summary>Target retention and scores by rewrite family</summary>
+
+**Target retention.** Both Jev-MC and GeoSelect reached IoU ≥ 0.5 on 2,099 original expressions. After rephrasing, Jev-MC still met that threshold on **2,005 (95.52%)** and GeoSelect on **1,864 (88.80%)**. Both retained the target in 1,802 cases, Jev-MC alone in 203, GeoSelect alone in 62 and neither in 32.
+
+**Jev-MC by rewrite family.** Reversing a spatial or comparative relation produced the largest drop in mIoU (12.15 percentage points across 404 pairs). The two largest gains come from groups with fewer than 20 pairs each. Each [rule](docs/DATA.md#rewrite-families) applies to a different subset. We calculated changes before rounding.
 
 | Rewrite family | Pairs | Original mIoU (%) | Rewritten mIoU (%) |
 |:---|---:|---:|---:|
